@@ -1,0 +1,131 @@
+import numpy as np
+
+def rot_x(x, y, z, theta):
+    '''
+    Descripcion:
+        Calcula La Rotacion Del Eje x De Un Punto
+
+    Parametros:
+        x (float):
+            Coordenada x Del Punto a Rotar
+            
+        y (float):
+            Coordenada y Del Punto a Rotar
+            
+        z (float):
+            Coordenada z Del Punto a Rotar
+            
+        theta (float):
+            Angulo Del Punto a Rotar
+
+    Retorno:
+        array:
+            Una Coleccion De Numeros Con Los Puntos Rotados En El Eje x
+    '''
+    vector = np.array([x, y, z])
+    return np.array([
+        [1, 0, 0],
+        [0, np.cos(theta), -np.sin(theta)],
+        [0, np.sin(theta),  np.cos(theta)]])
+
+def rot_y(x, y, z, theta):
+    '''
+    Descripcion:
+        Calcula La Rotacion Del Eje y De Un Punto
+
+    Parametros:
+        x (float):
+            Coordenada x Del Punto a Rotar
+            
+        y (float):
+            Coordenada y Del Punto a Rotar
+            
+        z (float):
+            Coordenada z Del Punto a Rotar
+            
+        theta (float):
+            Angulo Del Punto a Rotar
+
+    Retorno:
+        array:
+            Una Coleccion De Numeros Con Los Puntos Rotados En El Eje y
+    '''
+
+    vector = np.array([x, y, z])
+    return np.array([
+        [ np.cos(theta), 0, np.sin(theta)],
+        [ 0, 1, 0],
+        [-np.sin(theta), 0, np.cos(theta)]])
+
+def rot_z(x, y, z, theta):
+    '''
+    Descripcion:
+        Calcula La Rotacion Del Eje z De Un Punto
+
+    Parametros:
+        x (float):
+            Coordenada x Del Punto a Rotar
+            
+        y (float):
+            Coordenada y Del Punto a Rotar
+            
+        z (float):
+            Coordenada z Del Punto a Rotar
+            
+        theta (float):
+            Angulo Del Punto a Rotar
+
+    Retorno:
+        array:
+            Una Coleccion De Numeros Con Los Puntos Rotados En El Eje z
+    '''
+    vector = np.array([x, y, z])
+    return np.array([
+        [np.cos(theta), -np.sin(theta), 0],
+        [np.sin(theta),  np.cos(theta), 0],
+        [0, 0, 1]])
+    
+def rotar(x, y, z, theta, axis):
+    '''
+    Descripcion:
+        Recibe Los Parametros Para Rotar El Vercor Llamando a Las Funciones
+        Dependiendo De La Variable axis
+
+    Parameters:
+        x (float):
+            Coordenada x Del Punto a Rotar
+            
+        y (float):
+            Coordenada y Del Punto a Rotar
+            
+        z (float):
+            Coordenada z Del Punto a Rotar
+            
+        theta (float):
+            Angulo Del Punto a Rotar
+        axis (string): eje de rotacion; puede tomar valor 'x', 'y' o 'z'.
+
+    Returns:
+        data_type: brief description
+    '''
+    vector = np.array([x, y, z])
+    if(axis=="x" or axis=="X"):
+        matriz = rot_x(x, y, z, theta)
+    if(axis=="y" or axis=="Y"):
+        matriz = rot_y(x, y, z, theta)
+    if(axis=="z" or axis=="Z"):
+        matriz = rot_z(x, y, z, theta)
+    return matriz @ vector
+
+
+coordX = float(input("Coordenada x: "))
+coordY = float(input("Coordenada y: "))
+coordZ = float(input("Coordenada z: "))
+theta = float(input("Angulo a Rotar: "))
+axis = str(input("Eje a Rotar: "))
+
+theta = np.radians(theta)
+
+vectorrotado = rotar(coordX, coordY, coordZ, theta, axis)
+vectorrotado = np.round(vectorrotado, 4)
+print(vectorrotado)
